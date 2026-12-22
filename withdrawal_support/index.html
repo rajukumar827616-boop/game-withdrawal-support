@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5b942"><title>BDG Game — Withdrawal Support</title>
+<style>
+:root{--primary:#f5b942;--secondary:#fde49c;--ink:#111111;--accent:#b86e00;--card:#fffdf7;--page1:#fae29c;--page2:#e59d2c;--border:#fff0c4;--field-border:#e6d3a3;--font:Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:var(--font);background:linear-gradient(145deg,var(--page1),var(--page2));color:var(--ink);display:flex;justify-content:center;padding:10px 14px 26px;transition:background .3s ease,color .3s ease}
+.wrap{width:100%;max-width:430px}.brand{display:flex;justify-content:center;margin:0 0 14px}.brand img{width:142px;height:142px;object-fit:contain;background:#fff;border-radius:24px;box-shadow:0 10px 26px #00000020;padding:8px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:24px 20px;box-shadow:0 18px 45px #00000024;transition:background .3s ease,border-color .3s ease}
+h1{font-size:23px;text-align:center;margin:0 0 8px}.sub{text-align:center;color:var(--sub,#5f5546);font-size:14px;margin:0 0 22px}
+.status{background:color-mix(in srgb,var(--secondary) 45%,var(--card));border:1px solid var(--primary);border-radius:12px;text-align:center;padding:13px;margin-bottom:22px}.status strong{display:block;font-size:18px;margin-top:4px}.status span{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent);font-weight:700}
+h2{font-size:17px;margin:0 0 16px}.field{margin:15px 0}label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}.input{width:100%;border:1px solid var(--field-border);background:var(--field-bg,#fff);color:var(--ink);border-radius:11px;padding:14px;font-size:15px;outline:none}.input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 35%,transparent)}.upload{border:1.5px dashed var(--accent);border-radius:13px;background:var(--field-bg,#fffdf7);padding:22px 12px;text-align:center}.upload input{width:100%;font-size:12px;color:var(--ink)}.hint{font-size:11px;color:var(--hint,#7a6f5e);line-height:1.5;margin-top:8px}.btn{width:100%;border:0;border-radius:12px;padding:15px;background:var(--btn-bg,var(--ink));color:var(--btn-text,#fff);font-size:15px;font-weight:700;margin-top:12px;cursor:pointer;transition:transform .1s ease,background .3s ease}.btn:active{transform:scale(.99)}.notice{display:none;margin-top:15px;padding:13px;border-radius:11px;background:#f3edda;color:#594b2d;font-size:13px;line-height:1.5}.ticket{display:none;margin-top:18px;padding:16px;border:1px solid var(--primary);border-radius:14px;background:#fff6dc}.ticket-code{font-size:20px;font-weight:800;letter-spacing:1.5px;text-align:center;padding:12px;background:#fff;border:1px dashed #c29a3c;border-radius:10px;margin:10px 0}.small{font-size:11px;color:#78633d;line-height:1.5}.footer{text-align:center;color:var(--footer,#594624);font-size:11px;margin:18px 8px;line-height:1.5}
+
+.game-picker{margin:0 0 12px;padding:13px 14px;background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:0 8px 22px #00000012}
+.game-picker label{margin:0 0 7px;color:var(--accent);font-size:12px;letter-spacing:.3px}
+.game-select{width:100%;border:1px solid var(--field-border);border-radius:11px;padding:13px 40px 13px 13px;background:var(--field-bg,#fff);color:var(--ink);font:600 14px var(--font);outline:none}
+.game-select:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 35%,transparent)}
+.success-panel{display:none;margin-top:15px;padding:14px;border-radius:11px;background:#e8f7e9;color:#17652a;font-size:13px;line-height:1.5}
+@media(max-width:360px){.card{padding:20px 15px}.brand img{width:120px;height:120px}}
+</style></head><body><main class="wrap">
+<div class="brand"><img id="gameLogo" src="assets/logos/bdg-game.webp" alt="BDG Game logo"></div><section class="card"><h1 id="pageHeading">BDG Game Support</h1><p class="sub" id="supportTitle">BDG Game Withdrawal Support</p><div class="status"><span>Withdrawal status</span><strong>Your withdrawal is hold</strong></div><h2>Verify Your Withdrawal</h2><form id="supportForm"><div class="game-picker">
+<label for="gameSelect">SELECT YOUR GAME</label>
+<select class="game-select" id="gameSelect" aria-label="Select game">
+<option value="bdg-game">BDG Game</option><option value="bdg-win">BDG Win</option>
+<option value="tiranga">Tiranga</option><option value="daman">Daman</option>
+<option value="91-club">91 Club</option><option value="82-lottery">82 Lottery</option>
+</select></div>
+<div class="field"><label for="order">Order ID</label><input class="input" id="order" type="text" placeholder="Enter your Order ID" maxlength="80" required></div><div class="field"><label for="shot">Withdrawal Screenshot</label><div class="upload"><input id="shot" type="file" accept="image/*" required></div><div class="hint">Upload the withdrawal screenshot. Only upload the withdrawal receipt. Do not include passwords, OTPs, UPI PINs, or banking details.</div></div><button class="btn" id="verifyBtn" type="submit">Verify Withdrawal</button></form><div class="success-panel" id="successPanel" role="status" aria-live="polite">Your support request has been received. Please keep your Order ID for reference. Support will follow up through the website's configured support channel.</div><div class="notice" id="notice" role="status" aria-live="polite"></div></section><p class="footer">Never share login OTPs, passwords, PINs, or banking verification codes with anyone.</p></main>
+<script>
+const supportForm=document.getElementById('supportForm');
+const notice=document.getElementById('notice');
+const verifyBtn=document.getElementById('verifyBtn');
+const successPanel=document.getElementById('successPanel');
+const gameSelect=document.getElementById('gameSelect');
+const gameLogo=document.getElementById('gameLogo');
+const pageHeading=document.getElementById('pageHeading');
+const supportTitle=document.getElementById('supportTitle');
+let requestData=null;
+
+const games={
+  'bdg-game':{name:'BDG Game',logo:'assets/logos/bdg-game.webp',primary:'#f5b942',secondary:'#fde49c',ink:'#111111',accent:'#b86e00',card:'#fffdf7',page1:'#fae29c',page2:'#e59d2c',border:'#fff0c4',field:'#e6d3a3',fieldBg:'#ffffff',sub:'#5f5546',hint:'#7a6f5e',footer:'#4d3300',btnBg:'#111111',btnText:'#ffffff',font:'Arial,Helvetica,sans-serif'},
+  'bdg-win':{name:'BDG Win',logo:'assets/logos/bdg-win.webp',primary:'#f0a500',secondary:'#ffe08a',ink:'#111111',accent:'#9e5d00',card:'#fffaf0',page1:'#f7d47c',page2:'#e08b1b',border:'#ffebb3',field:'#e0c48d',fieldBg:'#ffffff',sub:'#594a36',hint:'#75644d',footer:'#472b00',btnBg:'#111111',btnText:'#ffe08a',font:'Trebuchet MS,Arial,sans-serif'},
+  'tiranga':{name:'Tiranga',logo:'assets/logos/tiranga.webp',primary:'#00d8f5',secondary:'#18363d',ink:'#f5f7fa',accent:'#00d8f5',card:'#181a1f',page1:'#121316',page2:'#23272f',border:'#2e333d',field:'#333945',fieldBg:'#111317',sub:'#b5bec9',hint:'#8f99a6',footer:'#b5bec9',btnBg:'#00d8f5',btnText:'#0b0d10',font:'Verdana,Arial,sans-serif'},
+  'daman':{name:'Daman',logo:'assets/logos/daman.webp',primary:'#e61919',secondary:'#ffd1d1',ink:'#1f0b0b',accent:'#c41212',card:'#fff8f8',page1:'#f24949',page2:'#b80d0d',border:'#ffe0e0',field:'#e8bcbc',fieldBg:'#ffffff',sub:'#6e3a3a',hint:'#825252',footer:'#ffffff',btnBg:'#d61313',btnText:'#ffffff',font:'Arial,Helvetica,sans-serif'},
+  '91-club':{name:'91 Club',logo:'assets/logos/91-club.webp',primary:'#f01616',secondary:'#ffd4d4',ink:'#240a0a',accent:'#cc0000',card:'#ffffff',page1:'#ff3b3b',page2:'#c70000',border:'#ffe5e5',field:'#ebbdbd',fieldBg:'#fffafa',sub:'#6b3838',hint:'#805050',footer:'#ffffff',btnBg:'#e60000',btnText:'#ffffff',font:'Arial,Helvetica,sans-serif'},
+  '82-lottery':{name:'82 Lottery',logo:'assets/logos/82-lottery.webp',primary:'#cc0000',secondary:'#ffd4d4',ink:'#1f0909',accent:'#b30000',card:'#fff8f8',page1:'#d91e1e',page2:'#8f0000',border:'#ffd9d9',field:'#e3b8b8',fieldBg:'#ffffff',sub:'#663636',hint:'#7d4e4e',footer:'#ffffff',btnBg:'#b30000',btnText:'#ffffff',font:'Tahoma,Arial,sans-serif'}
+};
+function applyGame(key){
+  const g=games[key]||games['bdg-game'];
+  const root=document.documentElement;
+  root.style.setProperty('--primary',g.primary);root.style.setProperty('--secondary',g.secondary);
+  root.style.setProperty('--ink',g.ink);root.style.setProperty('--accent',g.accent);
+  root.style.setProperty('--card',g.card);root.style.setProperty('--page1',g.page1);
+  root.style.setProperty('--page2',g.page2);root.style.setProperty('--border',g.border);
+  root.style.setProperty('--field-border',g.field);root.style.setProperty('--field-bg',g.fieldBg);
+  root.style.setProperty('--sub',g.sub);root.style.setProperty('--hint',g.hint);
+  root.style.setProperty('--footer',g.footer);root.style.setProperty('--btn-bg',g.btnBg);
+  root.style.setProperty('--btn-text',g.btnText);root.style.setProperty('--font',g.font);
+  gameLogo.src=g.logo;gameLogo.alt=g.name+' logo';
+  pageHeading.textContent=g.name+' Support';
+  supportTitle.textContent=g.name+' Withdrawal Support';
+  document.title=g.name+' — Withdrawal Support';
+  document.querySelector('meta[name="theme-color"]').content=g.primary;
+}
+gameSelect.addEventListener('change',()=>applyGame(gameSelect.value));
+applyGame(gameSelect.value);
+
+function showNotice(message,success=false){
+  notice.style.display='block';notice.textContent=message;
+  notice.style.background=success?'#e8f7e9':'#f3edda';
+  notice.style.color=success?'#17652a':'#594b2d';
+}
+async function sendRequest(payload){
+  const response=await fetch('/.netlify/functions/support',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  let result={};try{result=await response.json()}catch{}
+  if(!response.ok)throw new Error(result.error||'Request could not be sent.');
+  return result;
+}
+supportForm.addEventListener('submit',async function(e){
+  e.preventDefault();if(!this.reportValidity())return;
+  const orderId=document.getElementById('order').value.trim();
+  const shot=document.getElementById('shot').files[0];
+  if(!shot||!shot.type.startsWith('image/')){showNotice('Please choose a valid image file.');return;}
+  if(shot.size>3*1024*1024){showNotice('Please upload an image smaller than 3 MB.');return;}
+  verifyBtn.disabled=true;verifyBtn.textContent='Sending…';
+  try{
+    const imageBase64=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=()=>reject(new Error('Could not read the image.'));reader.readAsDataURL(shot);});
+    const selectedGame = (games[gameSelect.value] && games[gameSelect.value].name) || gameSelect.value;
+    requestData={orderId,gameName:selectedGame,imageBase64,imageMime:shot.type,imageName:shot.name};
+    await sendRequest({action:'started',...requestData});
+    successPanel.style.display='block';
+    showNotice('Support request received successfully.',true);
+    supportForm.reset();
+    successPanel.scrollIntoView({behavior:'smooth',block:'center'});
+  }catch(err){showNotice(err.message||'Could not send your request. Please try again.');}
+  finally{verifyBtn.disabled=false;verifyBtn.textContent='Verify Withdrawal';}
+});
+</script></body></html>
